@@ -1,0 +1,60 @@
+# Where are all the schema files located? globs are supported eg  src/**/*.graphqls
+schema:
+  - graph/*.graphql
+  - graph/*.graphqls
+
+# Where should the generated server code go?
+exec:
+  filename: graph/generated/generated.go
+  package: generated
+
+# Where should any generated models go?
+model:
+  filename: graph/model/models_gen.go
+  package: model
+
+# Where should the resolver implementations go?
+resolver:
+  layout: follow-schema
+  dir: graph
+  package: graph
+  filename_template: "{name}.resolvers.go"
+
+# Optional: turn on validation if needed
+# validation: true
+
+# struct tag configuration
+struct_tag: json
+
+# Autobind allows you to bind to existing models (internal/entity)
+# instead of generating new ones.
+autobind:
+  - "github.com/hermantrym/commerce-api/internal/entity"
+
+# Manual mapping to ensure specific types use our entities
+models:
+  ID:
+    model:
+      - github.com/99designs/gqlgen/graphql.ID
+      - github.com/99designs/gqlgen/graphql.Int
+      - github.com/99designs/gqlgen/graphql.Int64
+      - github.com/99designs/gqlgen/graphql.Int32
+  Int:
+    model:
+      - github.com/99designs/gqlgen/graphql.Int
+      - github.com/99designs/gqlgen/graphql.Int64
+      - github.com/99designs/gqlgen/graphql.Int32
+
+  # Mapping GraphQL Types -> Go Structs (Entity)
+  User:
+    model: github.com/hermantrym/commerce-api/internal/entity.User
+  Product:
+    model: github.com/hermantrym/commerce-api/internal/entity.Product
+  Category:
+    model: github.com/hermantrym/commerce-api/internal/entity.Category
+  CartItem:
+    model: github.com/hermantrym/commerce-api/internal/entity.CartItem
+  Order:
+    model: github.com/hermantrym/commerce-api/internal/entity.Order
+  OrderItem:
+    model: github.com/hermantrym/commerce-api/internal/entity.OrderItem

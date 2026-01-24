@@ -1,3 +1,3 @@
-module github.com/USERNAME_GITHUB/commerce-api
+module github.com/hermantrym/commerce-api
 
 go 1.25

@@ -1,0 +1,60 @@
+# Binaries
+# ---------------------
+/bin/
+/dist/
+main
+server
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test Output
+# ---------------------
+*.out
+*.test
+/coverage/
+
+# Vendor
+# ---------------------
+/vendor/
+
+# Dependency Directories (if not using modules)
+# ---------------------
+# /Godeps/
+
+# IDEs & Editors
+# ---------------------
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Environment Variables
+# ---------------------
+.env
+.env.local
+.env.*.local
+config.yaml
+secret.json
+service-account-key.json
+
+# Logs
+# ---------------------
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS Generated
+# ---------------------
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# gqlgen generated files
+# ---------------------
+graph/generated/

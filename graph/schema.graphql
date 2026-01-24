@@ -1,0 +1,78 @@
+scalar Time
+
+type User {
+    id: ID!
+    name: String!
+    email: String!
+    phone: String
+    role: String!
+}
+
+type Product {
+    id: ID!
+    slug: String!
+    name: String!
+    description: String
+    price: Float!
+    stockQuantity: Int!
+    images: [ProductImage!]!
+    categories: [Category!]!
+}
+
+type ProductImage {
+    url: String!
+    isPrimary: Boolean!
+}
+
+type Category {
+    id: ID!
+    name: String!
+    slug: String!
+    children: [Category!]!
+}
+
+type CartItem {
+    id: ID!
+    product: Product!
+    quantity: Int!
+}
+
+type Order {
+    id: ID!
+    totalAmount: Float!
+    status: String!
+    shippingAddress: String
+    items: [OrderItem!]!
+    createdAt: Time!
+}
+
+type OrderItem {
+    product: Product!
+    quantity: Int!
+    priceAtPurchase: Float!
+}
+
+input RegisterInput {
+    email: String!
+    firebaseUid: String!
+    name: String
+}
+
+type Mutation {
+    register(input: RegisterInput!): User!
+    login(firebaseUid: String!, email: String!): User!
+
+    addToCart(productId: ID!, quantity: Int!): Boolean!
+    removeFromCart(itemId: ID!): Boolean!
+
+    checkout(shippingAddress: String!): Order!
+}
+
+type Query {
+    products(limit: Int, offset: Int): [Product!]!
+    product(slug: String!): Product
+    categories: [Category!]!
+
+    myCart: [CartItem!]!
+    myOrders: [Order!]!
+}

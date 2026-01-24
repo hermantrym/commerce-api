@@ -82,7 +82,7 @@ commerce-api/
 
 ## ⚡ Getting Started
 Prerequisites
-- Go (version 1.21 or higher)
+- Go (version 1.25 or higher)
 - PostgreSQL (running locally or via Docker)
 
 ### Installation
@@ -121,6 +121,3 @@ go run github.com/99designs/gqlgen generate
 ```
 
 ---
-
-### 📝 License
-MIT

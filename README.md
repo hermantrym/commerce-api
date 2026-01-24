@@ -7,7 +7,7 @@ This project implements a robust **Clean Architecture** designed for maintainabi
 ## 🚀 Tech Stack
 
 ### Core
-* **Language:** Golang (Go 1.21+) - Chosen for strong typing and high concurrency performance.
+* **Language:** Golang (Go 1.25+) - Chosen for strong typing and high concurrency performance.
 * **API Protocol:** [GraphQL](https://graphql.org/) - Enables precise data fetching and eliminates over-fetching.
 * **Database:** PostgreSQL 14+ - Relational database for structured data integrity.
 

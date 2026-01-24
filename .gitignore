@@ -2,8 +2,6 @@
 # ---------------------
 /bin/
 /dist/
-main
-server
 *.exe
 *.exe~
 *.dll
